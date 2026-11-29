@@ -415,6 +415,10 @@ body {
   margin-block-start: 14px;
 }
 
+.rose-wheel:not([data-rose-wheel-compact]) {
+  container-type: inline-size;
+}
+
 .rose-wheel > button {
   position: absolute;
   display: grid;
@@ -443,6 +447,35 @@ body {
   inset-block-end: 0;
   inset-inline-start: 35%;
   color: var(--rose-accent);
+}
+
+.rose-wheel > :is([data-rose-control="shuffle"], [data-rose-control="repeat"]) {
+  inset-block-start: 8%;
+}
+
+.rose-wheel > [data-rose-control="shuffle"] {
+  inset-inline-start: 19%;
+}
+
+.rose-wheel > [data-rose-control="repeat"] {
+  inset-inline-end: 19%;
+}
+
+.rose-wheel-mode {
+  font-size: 9px;
+  font-size: clamp(6px, 7cqi, 10px);
+  font-weight: 700;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+
+.rose-wheel > button[aria-pressed="true"] {
+  color: var(--rose-accent);
+}
+
+.rose-wheel > button[data-rose-repeat-one] .rose-wheel-mode::after {
+  content: "1";
+  margin-inline-start: 1px;
 }
 
 .rose-wheel > button:hover:enabled {
@@ -531,6 +564,10 @@ body {
   border-radius: 5px;
 }
 
+.rose-wheel[data-rose-wheel-compact] .rose-wheel-mode {
+  font-size: 9px;
+}
+
 .rose-wheel > .rose-open-display[hidden] {
   display: none;
 }
@@ -578,6 +615,24 @@ body {
 [data-rose-wheel-ready] :is([data-testid="now-playing-bar"], .main-nowPlayingBar-container, .TDRmHQO0LVotUz4Mzi2d)
   :is(.vuoiRt9fgNnPtLEiyZog, .player-controls__buttons, .main-playerControls-controls):not(:has([data-testid="ad-controls"])) {
   display: none !important;
+}
+
+/* Keep a layout position for Spotify's Smart Shuffle menu trigger. */
+[data-rose-wheel-ready] [data-testid="now-playing-bar"]
+  [data-testid="general-controls"]:has(.DrJIZZWbvA4pKvYVywLD button[aria-disabled]:not([data-testid])) {
+  position: fixed;
+  inset-inline-start: 50%;
+  inset-block-end: 52px;
+  display: flex !important;
+  inline-size: max-content;
+  margin: 0;
+  translate: -50%;
+}
+
+[data-rose-wheel-ready] [data-testid="now-playing-bar"]
+  [data-testid="general-controls"]:has(.DrJIZZWbvA4pKvYVywLD button[aria-disabled]:not([data-testid]))
+  button:not([data-tippy-root] *) {
+  visibility: hidden;
 }
 
 :is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"]) {

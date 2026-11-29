@@ -15,10 +15,12 @@
   const thumbnailSelector = ":is([data-testid='cover-art-container'], [data-testid='cover-art-button'], .main-coverSlotCollapsed-container) img";
   const displayToggleSelector = "[data-testid='cover-art-button'], .main-coverSlotCollapsed-expandButton";
   const surfaceSelector = `${frameSelector}, ${footerSelector}, ${widgetSelector}, ${cinemaSelector}`;
-  const transportTestIds = {
-    previous: "control-button-skip-back",
-    toggle: "control-button-playpause",
-    next: "control-button-skip-forward",
+  const transportSelectors = {
+    previous: "[data-testid='control-button-skip-back']",
+    toggle: "[data-testid='control-button-playpause']",
+    next: "[data-testid='control-button-skip-forward']",
+    shuffle: "[data-testid='control-button-shuffle'], [data-testid='general-controls'] .DrJIZZWbvA4pKvYVywLD button[aria-disabled]:not([data-testid])",
+    repeat: "[data-testid='control-button-repeat']",
   };
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
@@ -55,6 +57,8 @@
   const previous = addWheelButton("previous", "Vorheriger Titel", () => player.back());
   const toggle = addWheelButton("toggle", "Wiedergabe", () => player.togglePlay());
   const next = addWheelButton("next", "Nächster Titel", () => player.next());
+  const shuffle = addWheelButton("shuffle", "Shuffle", null, "SHUF");
+  const repeat = addWheelButton("repeat", "Repeat", null, "RPT");
   const openDisplay = document.createElement("button");
   openDisplay.type = "button";
   openDisplay.className = "rose-open-display";
@@ -79,16 +83,19 @@
   let scanAnimation;
   let wheelAnimation;
   let renderQueued = false;
+  let observedShuffle;
   const resizeObserver = new ResizeObserver(queueDisplay);
+  const shuffleObserver = new MutationObserver(queueDisplay);
 
-  function addWheelButton(control, label, action) {
+  function addWheelButton(control, label, action, caption) {
     const button = document.createElement("button");
     const icon = document.createElement("span");
     button.type = "button";
     button.dataset.roseControl = control;
     button.setAttribute("aria-label", label);
     button.title = label;
-    icon.className = "rose-wheel-icon";
+    icon.className = caption ? "rose-wheel-mode" : "rose-wheel-icon";
+    if (caption) icon.textContent = caption;
     icon.setAttribute("aria-hidden", "true");
     button.append(icon);
     button.addEventListener("click", () => {
@@ -97,8 +104,10 @@
 
       if (native) {
         native.click();
-      } else {
+      } else if (action) {
         action();
+      } else {
+        return;
       }
       flashWheelButton(button);
     });
@@ -107,7 +116,7 @@
   }
 
   function getTransportButton(control) {
-    return footer?.querySelector(`[data-testid="${transportTestIds[control]}"]`);
+    return footer?.querySelector(transportSelectors[control]);
   }
 
   function isTransportDisabled(button) {
@@ -342,6 +351,34 @@
     previous.disabled = isTransportDisabled(getTransportButton("previous")) ?? (!state?.item || restrictions?.canSkipPrevious === false);
     next.disabled = isTransportDisabled(getTransportButton("next")) ?? (!state?.item || restrictions?.canSkipNext === false);
     toggle.disabled = isTransportDisabled(nativeToggle) ?? (!state?.item || (playing ? restrictions?.canPause === false : restrictions?.canResume === false));
+    updatePlaybackModes();
+  }
+
+  function updatePlaybackModes() {
+    const nativeShuffle = getTransportButton("shuffle");
+    // The Smart Shuffle variant signals its active mode through a class.
+    if (nativeShuffle !== observedShuffle) {
+      shuffleObserver.disconnect();
+      if (nativeShuffle) shuffleObserver.observe(nativeShuffle, { attributes: true, attributeFilter: ["class"] });
+      observedShuffle = nativeShuffle;
+    }
+    const shuffleMode = nativeShuffle?.getAttribute("aria-checked");
+    const shuffleOn = shuffleMode === "true" || shuffleMode === "mixed"
+      || nativeShuffle?.classList.contains("r6ln03MyJ_KQL0GuU6Kf");
+    shuffle.disabled = !nativeShuffle || isTransportDisabled(nativeShuffle);
+    shuffle.setAttribute("aria-pressed", String(Boolean(shuffleOn)));
+    shuffle.title = nativeShuffle?.getAttribute("aria-label") || "Shuffle";
+
+    const nativeRepeat = getTransportButton("repeat");
+    const repeatMode = nativeRepeat?.getAttribute("aria-checked");
+    const repeatOne = repeatMode === "mixed";
+    const repeatAll = repeatMode === "true";
+    const label = repeatOne ? "Repeat: Ein Titel" : repeatAll ? "Repeat: Alle Titel" : "Repeat: Aus";
+    repeat.disabled = !nativeRepeat || isTransportDisabled(nativeRepeat);
+    repeat.setAttribute("aria-pressed", String(repeatOne || repeatAll));
+    repeat.setAttribute("aria-label", label);
+    repeat.title = label;
+    repeat.toggleAttribute("data-rose-repeat-one", repeatOne);
   }
 
   paintPlaceholder();
@@ -381,6 +418,6 @@
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ["src", "srcset", "hidden", "inert", "aria-hidden", "disabled", "aria-disabled", "aria-label"],
+    attributeFilter: ["src", "srcset", "hidden", "inert", "aria-hidden", "disabled", "aria-disabled", "aria-label", "aria-checked"],
   });
 })();

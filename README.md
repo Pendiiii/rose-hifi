@@ -2,7 +2,7 @@
 
 ![Rosé Hi-Fi preview with sample artwork](preview.png)
 
-A dark retro theme for Spicetify with a 48 × 48 pixel album display, a working click wheel, and a dedicated fullscreen layout.
+A dark retro theme for Spicetify with a 48 × 48 pixel album display, a working click wheel with Shuffle and Repeat, and a dedicated fullscreen layout.
 
 Ein dunkles Spicetify-Theme mit Graphitrahmen, gedämpften Rosétönen und der Pixelschrift Pixelify Sans. In der rechten „Aktueller Titel“-Ansicht zeigt ein LCD das Albumcover in 48 × 48 Pixeln. Darunter steuert das Clickwheel Play/Pause sowie den vorherigen und nächsten Titel. Bei geschlossener Seitenleiste sitzt eine kompakte Variante in der Wiedergabeleiste. Ihre Display-Taste öffnet das LCD wieder. Im Spotify-Vollbild steht das LCD mit Titel und Clickwheel mittig auf dunklem Hintergrund. Das LCD öffnet sich von der Mitte und wechselt das Cover zeilenweise. Die Clickwheel-Tasten leuchten beim Drücken kurz auf. Die Animationen berücksichtigen die Systemeinstellung für reduzierte Bewegung.
 
