@@ -1,0 +1,10 @@
+{
+  "name": "Rosé Hi-Fi",
+  "description": "A dark retro Spotify theme with a pixel-art LCD, animated album covers and a working click wheel.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "usercss": "RoseHiFi/user.css",
+  "schemes": "RoseHiFi/color.ini",
+  "include": ["https://pendiiii.github.io/rose-hifi/RoseHiFi/theme.js"],
+  "tags": ["dark", "retro", "pixel art"]
+}

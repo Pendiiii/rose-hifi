@@ -1,0 +1,702 @@
+/* Rosé Hi-Fi */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("./rose-hifi/PixelifySans.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --rose-text: var(--spice-text, #e7e2e4);
+  --rose-muted: var(--spice-subtext, #aca4ad);
+  --rose-base: var(--spice-main, #141417);
+  --rose-surface: var(--spice-card, #232126);
+  --rose-accent: var(--spice-button-active, #e18b9e);
+  --rose-edge: #38343c;
+  --rose-well: #18171b;
+  --rose-metal: linear-gradient(180deg, #29272d, #201f24 52%, #1c1b20);
+  --rose-bevel: linear-gradient(180deg, #363239, #29262e 50%, #242229 51%, #222027);
+  --rose-red: linear-gradient(180deg, #a84962, #934058 50%, #7f3248 51%, #752f44);
+  --rose-selected: linear-gradient(180deg, #392a34, #2c232d);
+  --rose-art-shadow: 0 2px 5px #0005, 0 6px 18px #0004;
+  --rose-font: "Pixelify Sans", "Menlo", monospace;
+  --rose-ease: cubic-bezier(.2, .7, .25, 1);
+}
+
+html:root,
+html :is(.encore-dark-theme, .encore-light-theme, .encore-layout-themes) {
+  --encore-body-font-stack: var(--rose-font);
+  --encore-bodyMono-font-stack: var(--rose-font);
+  --encore-title-font-stack: var(--rose-font);
+  --encore-variable-font-stack: var(--rose-font);
+  --font-family: var(--rose-font);
+}
+
+html:root,
+html :is(.encore-dark-theme, .encore-light-theme, .encore-base-set, .encore-base-set-alt) {
+  color-scheme: dark;
+  --background-base: var(--rose-base);
+  --background-highlight: #211e24;
+  --background-press: #1c1a20;
+  --background-elevated-base: var(--rose-surface);
+  --background-elevated-highlight: #302a33;
+  --background-elevated-press: #26212a;
+  --background-tinted-base: #d7bdce15;
+  --background-tinted-highlight: #d7bdce24;
+  --background-tinted-press: #d7bdce30;
+  --text-base: var(--rose-text);
+  --text-subdued: var(--rose-muted);
+  --text-bright-accent: var(--rose-accent);
+  --text-positive: #9abda8;
+  --text-negative: #ed93a6;
+  --text-warning: #d8b47f;
+  --text-announcement: #aab8dc;
+  --essential-base: var(--rose-text);
+  --essential-subdued: #938993;
+  --essential-bright-accent: var(--rose-accent);
+  --essential-positive: #9abda8;
+  --decorative-base: var(--rose-text);
+  --decorative-subdued: var(--rose-edge);
+}
+
+html .encore-bright-accent-set {
+  --background-base: #923b54;
+  --background-highlight: #a84962;
+  --background-press: #733047;
+  --text-base: #fff2f5;
+  --essential-base: #fff2f5;
+}
+
+html .encore-bright-accent-set > * {
+  --parents-essential-base: #fff2f5;
+}
+
+body {
+  background: #100f12;
+  color: var(--rose-text);
+  font-family: var(--rose-font);
+}
+
+:where(button, input, select, textarea) {
+  font-family: var(--rose-font);
+}
+
+::selection {
+  background: #623a4f;
+  color: #fff2f5;
+}
+
+/* Stable hooks first, with desktop class fallbacks for Spotify 1.3.11. */
+:is(#global-nav-bar, .Root__globalNav) {
+  background: var(--rose-metal);
+  box-shadow: inset 0 1px #ffffff0c, inset 0 -1px #09080a, 0 1px #ffffff0c;
+  color: var(--rose-text);
+  margin-inline: calc(-1 * var(--panel-gap, 8px));
+  padding-inline: var(--panel-gap, 8px);
+}
+
+:is(#global-nav-bar, .Root__globalNav) :is(.main-globalNav-navLink, .P_7PGd3ZjgKMrNC2UMrv) {
+  background: var(--rose-bevel);
+  border: 1px solid #100f12;
+  border-radius: 9px;
+  box-shadow: inset 0 1px #ffffff19, 0 1px 2px #0005;
+  color: var(--rose-text);
+}
+
+:is(#global-nav-bar, .Root__globalNav) :is(.main-globalNav-navLinkActive, [aria-current="page"]) {
+  background: var(--rose-selected);
+  color: var(--rose-accent);
+}
+
+:is(#global-nav-bar, .Root__globalNav) :is(input, .main-globalNav-searchInputText) {
+  background: #17161a;
+  border: 1px solid #3b363e;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 5px #0008;
+  color: var(--rose-text);
+}
+
+:is(#global-nav-bar, .Root__globalNav):not(.searchInputCollapsed) input::placeholder {
+  color: var(--rose-muted);
+}
+
+:is(#global-nav-bar, .Root__globalNav) input:focus-visible {
+  outline: 2px solid var(--rose-accent);
+  outline-offset: 2px;
+}
+
+:is(#Desktop_LeftSidebar_Id, .Root__nav-bar) {
+  background: linear-gradient(135deg, #211f24, #19181d 62%);
+  border: 1px solid var(--rose-edge);
+  border-radius: 10px;
+  box-shadow: inset 0 1px #ffffff0a;
+}
+
+:is(#Desktop_LeftSidebar_Id, .Root__nav-bar) :is(.main-yourLibraryX-library, .main-yourLibraryX-libraryContainer) {
+  background: transparent;
+}
+
+:is(#Desktop_LeftSidebar_Id, .Root__nav-bar) [role="row"] :is(img, figure) {
+  border-radius: 5px;
+}
+
+:is(#Desktop_LeftSidebar_Id, .Root__nav-bar) :is([aria-current="page"], .main-yourLibraryX-navLinkActive) {
+  color: var(--rose-accent);
+}
+
+:is(#Desktop_LeftSidebar_Id, .Root__nav-bar) :is([role="row"][aria-selected="true"], [role="row"]:has([aria-current="page"])) {
+  background: var(--rose-selected);
+  border-radius: 7px;
+  box-shadow: inset 2px 0 #ba6d85, inset 0 1px #ffffff0b;
+}
+
+:is(#main-view, .Root__main-view) {
+  background: var(--rose-base);
+  border: 1px solid #302d35;
+  border-radius: 10px;
+}
+
+:is(#main-view, .Root__main-view) :is(.main-home-homeHeader, .h1AjDPMDbQn9UTUl6owY) {
+  background: radial-gradient(ellipse at 12% 0%, #402a39, transparent 78%),
+              linear-gradient(180deg, #25202a, var(--rose-base)) !important;
+}
+
+.main-topBar-background {
+  background: var(--rose-metal) !important;
+}
+
+:is(#main-view, .Root__main-view) :is(h1, section h2) {
+  letter-spacing: normal;
+}
+
+:is(#main-view, .Root__main-view) :is(.main-card-card, .main-card-cardContainer, [data-testid="card-wrapper"]) {
+  border-radius: 9px;
+}
+
+:is(#main-view, .Root__main-view) :is(.main-card-card, .main-card-cardContainer, [data-testid="card-wrapper"]):is(:hover, :focus-within) {
+  background-color: #2b252f;
+  box-shadow: inset 0 1px #ffffff0d, 0 2px 8px #0003;
+}
+
+:is(.main-card-imageContainer, .main-card-imageContainerOld) img,
+.main-entityHeader-image {
+  box-shadow: var(--rose-art-shadow);
+}
+
+:is(#main-view, #Desktop_LeftSidebar_Id, .Root__main-view, .Root__nav-bar) :is(.e-101111-chip, .e-101111-legacy-chip) {
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #ffffff13, inset 0 1px #ffffff12;
+}
+
+:is(#main-view, #Desktop_LeftSidebar_Id, .Root__main-view, .Root__nav-bar) :is(.e-101111-chip, .e-101111-legacy-chip):is([aria-pressed="true"], [aria-checked="true"]) {
+  background: var(--rose-selected);
+  color: #f4ccd8;
+}
+
+:is([data-testid="playlist-page"], [data-testid="album-page"]) .main-entityHeader-container {
+  background: radial-gradient(ellipse at 8% 0%, #412938, #251e28 52%, var(--rose-base) 98%);
+}
+
+.main-trackList-trackListHeader {
+  background: var(--rose-metal);
+  border-block: 1px solid #312c36;
+  color: var(--rose-muted);
+}
+
+.main-trackList-trackListHeader.main-trackList-trackListHeaderStuck {
+  background: var(--rose-metal);
+}
+
+[role="row"]:nth-child(even):not(:hover) > .main-trackList-trackListRow:not(.main-trackList-selected) {
+  background-color: #e3c8de06;
+}
+
+.main-trackList-trackListRow.main-trackList-selected,
+[aria-selected="true"] > .main-trackList-trackListRow {
+  background: var(--rose-selected);
+}
+
+.main-trackList-active :is(.main-trackList-rowTitle, .main-trackList-playingIcon),
+.main-trackList-rowTitle.main-trackList-active {
+  color: var(--rose-accent);
+}
+
+/* Now Playing and its separate, artwork-derived lyric colors. */
+:is([data-npv-root], .main-nowPlayingView-container) {
+  --background-base: #1a191d;
+  --section-background-base: var(--rose-surface);
+  --text-base: var(--rose-text);
+  --text-subdued: var(--rose-muted);
+  --essential-base: var(--rose-text);
+  box-shadow: inset 0 0 0 1px #ffffff0d;
+}
+
+[data-npv-root]:has([data-canvas-surface]:not([data-rose-lcd-replaced] *)) :is(.FrzNGNchJMrcjyiyhO1S, .D7OEPKy5xCQIi_jeGX1p) {
+  text-shadow: 0 1px 5px #000b;
+}
+
+:is([data-testid="lyrics-npv-section"], .DR40wFCkq02MAMDVavbQ, .main-nowPlayingView-lyricsContent) {
+  --lyrics-color-background: #28232e !important;
+  --lyrics-color-active: #f1e8f1 !important;
+  --lyrics-color-inactive: #baabbf !important;
+  --lyrics-color-passed: #aa96b0 !important;
+  box-shadow: inset 0 0 0 1px #d5b1d21b;
+}
+
+/* The replacement lives inside the native artwork slot so the sidebar can still resize. */
+[data-rose-lcd-replaced] > :not(.rose-lcd) {
+  display: none !important;
+}
+
+.rose-lcd {
+  display: grid;
+  gap: 14px;
+  box-sizing: border-box;
+  inline-size: min(100%, 340px, max(165px, 55svh));
+  margin-inline: auto;
+  padding: 12px 12px 15px;
+  border: 1px solid #403c44;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #403c43, #242327 49%, #1a191d 86%);
+  box-shadow: inset 0 1px #ffffff24, inset 0 -1px #0006, 0 6px 14px #0006;
+}
+
+.rose-lcd-screen {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2px solid #101314;
+  border-radius: 7px;
+  background: radial-gradient(ellipse at 50% 25%, #667067, #444e48 82%);
+  box-shadow: inset 0 0 15px #111a16, 0 1px #ffffff25;
+}
+
+.rose-lcd canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: pixelated;
+  filter: grayscale(.55) sepia(.2) saturate(.82) brightness(.86) contrast(1.12);
+}
+
+.rose-lcd-previous {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rose-lcd-screen::after,
+.rose-lcd-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rose-lcd-screen::after {
+  content: "";
+  background: repeating-linear-gradient(0deg, #15221722 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 2px 10px #151e1acc;
+}
+
+.rose-lcd-scan {
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 48.5%, #d2e3b477 50%, transparent 51.5%);
+}
+
+[data-rose-playing] .rose-lcd-screen {
+  box-shadow: inset 0 0 15px #111a16, 0 1px #ffffff25, 0 0 16px #9eb59526;
+}
+
+/* Spotify mounts the cinema player outside the sidebar. */
+[data-rose-cinema] .KWWXuxNH4iqU5uEf2xJA {
+  background: radial-gradient(ellipse at 50% 32%, #342932, #1c1a20 54%, #111114 90%);
+}
+
+[data-rose-cinema] :is(.QkWpHgKU0KPSQGTuVpP3, .SGMGUMQ0WeIvRLsm4Ei0) {
+  --background-base: var(--rose-base) !important;
+  --text-base: var(--rose-text) !important;
+  --text-subdued: var(--rose-muted) !important;
+  --essential-base: var(--rose-text) !important;
+  --header-text-color: var(--rose-text) !important;
+  --header-buttons-hover-bg: #382d37 !important;
+}
+
+[data-rose-cinema-frame] {
+  box-sizing: border-box;
+  block-size: max(250px, calc(100svh - var(--now-playing-bar-height, 72px) - 2 * var(--panel-gap, 8px)));
+  padding: clamp(42px, 7svh, 82px) clamp(12px, 3vw, 44px) clamp(12px, 4svh, 40px);
+  margin-block-start: 0;
+}
+
+.rose-lcd[data-rose-lcd-cinema] {
+  flex: 0 1 auto;
+  gap: clamp(5px, 1.3svh, 14px);
+  inline-size: min(100%, 456px, max(132px, calc((100svh - 154px) * .61)));
+  padding: clamp(6px, 1.1svh, 13px);
+  box-shadow: inset 0 1px #ffffff24, inset 0 -1px #0006, 0 18px 42px #0009;
+}
+
+.rose-lcd-details {
+  min-inline-size: 0;
+  padding: 0 6px;
+  color: var(--rose-text);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.rose-lcd-details[hidden],
+.rose-lcd-details :empty {
+  display: none;
+}
+
+.rose-lcd-details > * {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rose-lcd-details strong {
+  font-size: clamp(.82rem, 2.35svh, 1.45rem);
+}
+
+.rose-lcd-details span {
+  margin-block-start: 2px;
+  color: var(--rose-muted);
+  font-size: clamp(.67rem, 1.9svh, 1rem);
+}
+
+@media (max-height: 400px) {
+  [data-rose-cinema-frame] {
+    block-size: max(180px, calc(100svh - var(--now-playing-bar-height, 72px) - 2 * var(--panel-gap, 8px)));
+    padding-block: 34px 6px;
+  }
+
+  .rose-lcd[data-rose-lcd-cinema] {
+    inline-size: min(100%, max(112px, calc((100svh - 135px) * .54)));
+  }
+
+  .rose-lcd[data-rose-lcd-cinema] > .rose-wheel {
+    inline-size: 57%;
+  }
+}
+
+/* The same wheel docks in the footer when the sidebar is closed. */
+.rose-wheel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: min(63%, 164px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 1px solid #151317;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 20%, #48434b 0%, #302c33 62%, #29262d 100%);
+  box-shadow: inset 0 1px 2px #ffffff29, inset 0 -2px 5px #0005, 0 2px 5px #0007;
+}
+
+.rose-wheel::before {
+  content: "";
+  inline-size: 43%;
+  aspect-ratio: 1;
+  border: 1px solid #544951;
+  border-radius: 50%;
+  background: radial-gradient(circle at 47% 32%, #342a31, #211b21 90%);
+  box-shadow: 0 1px 2px #0008, inset 0 1px #ffffff12;
+  pointer-events: none;
+}
+
+.rose-wheel:not(.rose-lcd > .rose-wheel, [data-rose-wheel-compact]) {
+  margin-block-start: 14px;
+}
+
+.rose-wheel > button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 30%;
+  block-size: 28%;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #e5d6df;
+  cursor: pointer;
+}
+
+.rose-wheel > button[data-rose-control="previous"] {
+  inset-block-start: 36%;
+  inset-inline-start: 0;
+}
+
+.rose-wheel > button[data-rose-control="next"] {
+  inset-block-start: 36%;
+  inset-inline-end: 0;
+}
+
+.rose-wheel > button[data-rose-control="toggle"] {
+  inset-block-end: 0;
+  inset-inline-start: 35%;
+  color: var(--rose-accent);
+}
+
+.rose-wheel > button:hover:enabled {
+  background: #e6bfd319;
+  color: #fff2f5;
+}
+
+.rose-wheel > button:active:enabled {
+  background: #1512179e;
+  border-color: #171419;
+  box-shadow: inset 0 1px 4px #0006;
+}
+
+.rose-wheel > button:focus-visible {
+  outline: 2px solid var(--rose-accent);
+  outline-offset: -2px;
+}
+
+.rose-wheel > button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+.rose-wheel-icon {
+  position: relative;
+  display: block;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.rose-wheel-icon::before,
+.rose-wheel-icon::after {
+  position: absolute;
+  inset-block-start: 2px;
+  block-size: 12px;
+  background: currentColor;
+}
+
+.rose-wheel-icon::before,
+.rose-wheel > :is([data-rose-control="previous"], [data-rose-control="next"]) .rose-wheel-icon::after {
+  content: "";
+  inline-size: 8px;
+  clip-path: polygon(0 0, 25% 0, 25% 17%, 50% 17%, 50% 33%, 75% 33%, 75% 42%, 100% 42%, 100% 58%, 75% 58%, 75% 67%, 50% 67%, 50% 83%, 25% 83%, 25% 100%, 0 100%);
+}
+
+.rose-wheel-icon::before {
+  inset-inline-start: 0;
+}
+
+.rose-wheel-icon::after {
+  inset-inline-end: 0;
+}
+
+[data-rose-control="previous"] .rose-wheel-icon {
+  scale: -1 1;
+}
+
+[data-rose-control="toggle"] .rose-wheel-icon::before {
+  inset-inline-start: 4px;
+}
+
+[data-rose-playing] [data-rose-control="toggle"] .rose-wheel-icon::before {
+  inset-inline-start: 3px;
+  inline-size: 9px;
+  clip-path: none;
+  background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px);
+}
+
+.rose-wheel[data-rose-wheel-compact] {
+  display: flex;
+  gap: 2px;
+  inline-size: max-content;
+  aspect-ratio: auto;
+  padding: 1px 3px;
+  border-radius: 7px;
+}
+
+.rose-wheel[data-rose-wheel-compact]::before {
+  display: none;
+}
+
+.rose-wheel[data-rose-wheel-compact] > button {
+  position: static;
+  inline-size: 34px;
+  block-size: 28px;
+  border-radius: 5px;
+}
+
+.rose-wheel > .rose-open-display[hidden] {
+  display: none;
+}
+
+.rose-open-display::before {
+  content: "";
+  inline-size: 13px;
+  block-size: 9px;
+  border: 2px solid currentColor;
+  box-shadow: inset 0 -2px var(--rose-accent);
+}
+
+/* Playback deck and signal meter. */
+:is(.Root__now-playing-bar, .G0r21Xb5HbCgpzJwqiev) {
+  background: var(--rose-metal);
+  box-shadow: inset 0 1px #0a090c, inset 0 2px #ffffff13;
+}
+
+:is([data-testid="now-playing-bar"], .main-nowPlayingBar-container, .main-nowPlayingBar-nowPlayingBar, .TDRmHQO0LVotUz4Mzi2d) {
+  background: transparent;
+  --play-button-icon-color: #fff2f5;
+}
+
+:is([data-testid="desktop-next-now-playing-bar"], .XLayAGgrqTrpVFc_E1ZX) {
+  --npb-shared-background: transparent;
+  --play-button-icon-color: #fff2f5;
+  background: transparent;
+}
+
+/* Keep Spotify's artwork mounted for the LCD and reserve its column for the timeline layout. */
+:is([data-testid="now-playing-bar"], .main-nowPlayingBar-container)
+  :is([data-testid="now-playing-widget-v2"], .main-nowPlayingBar-left) {
+  visibility: hidden;
+}
+
+:is([data-testid="player-controls"], .main-nowPlayingBar-center, .V1Clhdwn1s7efEC06TCK) {
+  background: var(--rose-well);
+  border: 1px solid #121115;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 5px #0006, 0 1px #ffffff10;
+  padding: 4px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-rose-wheel-ready] :is([data-testid="now-playing-bar"], .main-nowPlayingBar-container, .TDRmHQO0LVotUz4Mzi2d)
+  :is(.vuoiRt9fgNnPtLEiyZog, .player-controls__buttons, .main-playerControls-controls):not(:has([data-testid="ad-controls"])) {
+  display: none !important;
+}
+
+:is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"]) {
+  --background-base: #923b54;
+  --background-highlight: #a84962;
+  --background-press: #733047;
+  --text-base: #fff2f5;
+  --essential-base: #fff2f5;
+  --parents-essential-base: #fff2f5;
+}
+
+:is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"])
+  :is(.e-101111-button-primary__inner, .ButtonInner-sc-14ud5tc-0),
+:is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"]):not(:has(
+  .e-101111-button-primary__inner, .ButtonInner-sc-14ud5tc-0
+)) {
+  background: var(--rose-red);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #4f2031, inset 0 2px #fdc4cf29, 0 2px 4px #0008;
+  color: #fff2f5;
+}
+
+:is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"]):hover:not(:disabled, [aria-disabled="true"]) {
+  filter: brightness(1.14);
+}
+
+:is([data-testid="now-playing-bar"], .main-nowPlayingBar-container, .TDRmHQO0LVotUz4Mzi2d) :is(
+  .progress-bar,
+  .e-101111-progress-bar
+) {
+  --progress-bar-color: var(--rose-accent);
+}
+
+:is([data-testid="now-playing-bar"], .main-nowPlayingBar-container, .TDRmHQO0LVotUz4Mzi2d) :is(
+  .progress-bar__indicator,
+  .e-101111-progress-bar__indicator,
+  .progress-bar [data-testid="progress-bar-foreground"]
+) {
+  background: linear-gradient(180deg, #eb9caf, #b85d78);
+}
+
+[data-rose-playing] .rose-lcd-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 7px 7px auto;
+  width: 15px;
+  height: 13px;
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--rose-accent) 0 0) 3px 9px / 2px 2px no-repeat,
+    linear-gradient(var(--rose-accent) 0 0) 6px 6px / 2px 5px no-repeat,
+    linear-gradient(var(--rose-accent) 0 0) 9px 8px / 2px 3px no-repeat,
+    #131116ed;
+  pointer-events: none;
+}
+
+:is(.main-contextMenu-menu, [role="menu"].encore-base-set) {
+  background: var(--rose-surface);
+  border: 1px solid var(--rose-edge);
+  border-radius: 8px;
+  box-shadow: 0 3px 8px #0005, 0 12px 30px #0006;
+}
+
+.os-scrollbar:is(.os-theme-light, .os-theme-dark) {
+  --os-handle-bg: #c7adc74d;
+  --os-handle-bg-hover: #c7adc787;
+  --os-handle-bg-active: #c7adc7a1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rose-lcd-screen {
+    transition: box-shadow 200ms ease-out;
+  }
+
+  .rose-wheel > button {
+    transition: background-color 130ms linear, color 130ms linear;
+  }
+
+  .rose-wheel > button:active:enabled .rose-wheel-icon {
+    translate: 0 1px;
+  }
+
+  :is(#main-view, .Root__main-view) :is(.main-card-card, .main-card-cardContainer, [data-testid="card-wrapper"]) {
+    transition: background-color 180ms ease, box-shadow 200ms ease;
+  }
+
+  :is(#main-view, .Root__main-view) :is(.main-card-imageContainer, .main-card-imageContainerOld) img {
+    transition: scale 260ms var(--rose-ease), translate 260ms var(--rose-ease), box-shadow 260ms var(--rose-ease);
+  }
+
+  :is(#main-view, .Root__main-view) :is(.main-card-card, .main-card-cardContainer, [data-testid="card-wrapper"]):is(:hover, :focus-within)
+    :is(.main-card-imageContainer, .main-card-imageContainerOld) img {
+    translate: 0 -2px;
+    scale: 1.025;
+    box-shadow: 0 6px 16px #0007, 0 1px 12px #a35e8022;
+  }
+
+  :is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"]) {
+    transition: scale 180ms var(--rose-ease), filter 180ms ease;
+  }
+
+  :is(.main-playPauseButton-button, .MHcuCaIjS4JLGWhggDxP, [data-testid="control-button-playpause"]):active:not(:disabled, [aria-disabled="true"]) {
+    scale: .94;
+  }
+
+  [data-rose-playing] .rose-lcd-screen::before {
+    animation: rose-signal 1.15s steps(2, end) infinite alternate;
+  }
+}
+
+@keyframes rose-signal {
+  35% {
+    background-size: 2px 6px, 2px 3px, 2px 7px, auto;
+    background-position: 3px 5px, 6px 8px, 9px 4px, 0 0;
+  }
+
+  100% {
+    background-size: 2px 4px, 2px 8px, 2px 5px, auto;
+    background-position: 3px 7px, 6px 3px, 9px 6px, 0 0;
+  }
+}
